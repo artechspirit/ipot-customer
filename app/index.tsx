@@ -1,17 +1,14 @@
-import { Button } from "@/src/components/ui/button";
-import { Text } from "@/src/components/ui/text";
-import { View } from "react-native";
+import { router } from "expo-router";
+import { useEffect } from "react";
 
 export default function Index() {
-  return (
-    <View className="flex-1 items-center justify-center bg-white">
-      <Text className="text-xl font-bold text-blue-500">
-        Welcome to Nativewind!
-      </Text>
+  // Auto-navigate to scanner on app launch
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      router.replace("/scan");
+    }, 500);
+    return () => clearTimeout(timer);
+  }, []);
 
-      <Button variant={"secondary"}>
-        <Text>Button</Text>
-      </Button>
-    </View>
-  );
+  return null; // Or show splash screen
 }
